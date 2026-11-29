@@ -1,0 +1,26 @@
+# gradle
+build/
+.gradle/
+
+# runs
+run/
+run-data/
+
+# idea
+.idea/
+out/
+*.iml
+*.ipr
+*.iws
+
+# eclipse
+bin/
+eclipse/
+.settings/
+.metadata/
+.classpath
+.project
+*.launch
+
+# vscode
+.vscode/
