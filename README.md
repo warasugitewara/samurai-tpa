@@ -9,6 +9,7 @@
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)](https://www.minecraft.net/)
 [![Forge](https://img.shields.io/badge/Forge-47.4.28-DFA86A)](https://files.minecraftforge.net/)
 [![Java](https://img.shields.io/badge/Java-17-ED8B00)](https://adoptium.net/)
+[![NeoForge](https://img.shields.io/badge/NeoForge-1.21.1-F1802D)](#-neoforge-1211-版)
 [![Side](https://img.shields.io/badge/side-server--only-4B8BBE)](#-導入)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -24,6 +25,7 @@
 - [設定](#%EF%B8%8F-設定)
 - [導入](#-導入)
 - [ビルド](#-ビルド)
+- [NeoForge 1.21.1 版](#-neoforge-1211-版)
 - [ライセンス](#-ライセンス)
 
 ## ✨ 特徴
@@ -115,6 +117,28 @@ sequenceDiagram
 | ForgeGradle | 6.0.54 |
 | Gradle | 8.8 |
 | マッピング | official（Mojang）1.20.1 |
+
+## 🦊 NeoForge 1.21.1 版
+
+`neoforge/` に、NeoForge 1.21.1 向けの独立した Gradle プロジェクトがあります。コマンド・ルール・設定・メッセージは Forge 版と同じで、ルートの Forge 1.20.1 版には影響しません。
+
+| 項目 | バージョン |
+|---|---|
+| Minecraft | 1.21.1 |
+| NeoForge | 21.1.268（`[21.1.0,)` で動作） |
+| Java | 21 |
+| ビルド | NeoForge ModDevGradle 2.0.91 / Gradle 8.14.2 |
+
+```sh
+cd neoforge
+./gradlew build
+# -> neoforge/build/libs/samuraitpa-neoforge-1.21.1-<version>.jar
+```
+
+> [!IMPORTANT]
+> Gradle 8.14.2 は Java 25 では起動できません。`JAVA_HOME` を **JDK 21** に向けてから実行してください。
+
+導入は Forge 版と同じです。jar を **サーバーの** `mods/` に置いて再起動してください。クライアントに MOD は要らず、前提 MOD（Kotlin for Forge など）もありません。設定項目は同じですが、NeoForge 版は初回起動時に `config/samuraitpa-server.toml` が作られます（ワールドごとに上書きしたいときだけ `world/serverconfig/samuraitpa-server.toml` に置きます）。値は使うたびに読み直すため、`cooldownSeconds` などは再起動なしで変えられます。
 
 ## 📄 ライセンス
 
